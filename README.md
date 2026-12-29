@@ -61,6 +61,10 @@ The generated report flags the false-positive-rate and flagged-share gaps (both 
 
 **Decision:** the model was kept unchanged and the gap is documented here. Fixing it (dropping the feature or using group-specific thresholds) would mean building a new model version and evaluating it on fresh data, because the test split has already been used.
 
+## A/B test for the retention offer
+
+`python -m src.experiment.report` (or `make abtest`) sizes a randomized test on the flagged customers, assigns them by risk stratum, runs a **simulated** analysis and writes [`docs/ab_test_report.md`](docs/ab_test_report.md). No real experiment has been run on this offer. If the Cookie Cats CSV is present, the report also analyses that real experiment.
+
 ## How it works
 
 ```
