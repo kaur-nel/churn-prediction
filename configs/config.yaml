@@ -112,3 +112,21 @@ drift:
 report:
   docs_dir: docs
   fairness_gap_flag: 0.10   # a group gap above this (recall, false-positive rate or share flagged) is flagged
+
+# A/B test for the retention offer (python -m src.experiment.report).
+# The Telco data has no experiment: outcomes in Part 2 are SIMULATED.
+experiment:
+  alpha: 0.05
+  power: 0.80
+  n_risk_strata: 10
+  srm_alpha: 0.001                       # sample ratio mismatch: flag only strong evidence
+  mde_values: [0.03, 0.05, 0.08, 0.10, 0.138]   # absolute lifts in retention
+  simulated_true_lift: 0.08              # ASSUMPTION used to generate fake outcomes
+  operating_lifts: [0.0, 0.05, 0.08, 0.138]
+  operating_runs: 500
+  posterior_draws: 100000
+  bootstrap_samples: 2000
+  prior: {alpha: 1.0, beta: 1.0}         # flat Beta prior
+  cookie_cats_csv: data/raw/cookie_cats.csv
+  report: docs/ab_test_report.md
+  assignment_file: data/processed/ab_assignment.csv
