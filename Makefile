@@ -1,4 +1,4 @@
-.PHONY: lint test pin data split features imbalance compare tune final business evaluate explain drift predict report health train abtest
+.PHONY: lint test pin data split features imbalance compare tune final business evaluate explain drift predict report health train abtest torch
 
 lint:
 	ruff check .
@@ -56,3 +56,6 @@ train:
 
 abtest:
 	python -m src.experiment.report
+
+torch:
+	python -m src.torch_compare

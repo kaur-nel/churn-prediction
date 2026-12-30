@@ -38,6 +38,7 @@ For every model, the strategies differ by at most 0.010 PR-AUC, which is within 
 | Random forest | class weights | 0.6654 | 0.0149 | 0.8475 |
 | Logistic regression | no imbalance handling | 0.6647 | 0.0278 | 0.8502 |
 | XGBoost | class weights | 0.6574 | 0.0121 | 0.8418 |
+| torch_mlp | class weights | 0.6480 | 0.0291 | 0.8445 |
 | LightGBM | class weights | 0.6317 | 0.0078 | 0.8298 |
 
 Within one fold standard deviation (0.015) of the best model: Random forest, Logistic regression, XGBoost. This is a rough guide, not a formal test, so these models are treated as statistically tied.

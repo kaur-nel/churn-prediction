@@ -1,0 +1,2 @@
+# Only for the PyTorch model (python -m src.torch_compare). CPU wheels: https://download.pytorch.org/whl/cpu
+torch==2.16.0

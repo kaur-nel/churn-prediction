@@ -80,6 +80,16 @@ The generated report flags the false-positive-rate and flagged-share gaps (both 
 
 `python -m src.experiment.report` (or `make abtest`) sizes a randomized test on the flagged customers, assigns them by risk stratum, runs a **simulated** analysis and writes [`docs/ab_test_report.md`](docs/ab_test_report.md). No real experiment has been run on this offer. If the Cookie Cats CSV is present, the report also analyses that real experiment.
 
+## PyTorch model
+
+A small neural network is compared with the other models on the same cross-validation folds:
+[`docs/dl_comparison.md`](docs/dl_comparison.md). It does not replace the final model.
+
+```bash
+pip install -r requirements-dl.txt
+make torch      # after make split and make compare
+```
+
 ## How it works
 
 ```
