@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+xgboost
+lightgbm
+optuna
+shap
+mlflow
+joblib
+pyyaml
+python-dotenv
+matplotlib
+statsmodels
